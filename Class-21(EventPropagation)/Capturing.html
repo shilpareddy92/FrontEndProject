@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event capturing</title>
+
+    <style>
+      #grandParent {
+        background-color: red;
+        height: 100px;
+        width: 100px;
+      }
+      #parent {
+        background-color: green;
+        height: 75px;
+        width: 75px;
+      }
+      #child {
+        background-color: blue;
+        height: 50px;
+        width: 50px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="grandParent">
+      <div id="parent">
+        <div id="child"></div>
+      </div>
+    </div>
+  </body>
+
+  <script>
+    const grandParent = document.getElementById("grandParent");
+    const parent = document.getElementById("parent");
+    const child = document.getElementById("child");
+    const body = document.querySelector("body");
+
+    grandParent.addEventListener(
+      "click",
+      function (e) {
+        console.log("Grand Parent Clicked");
+        e.stopPropagation();
+      },
+      true
+    );
+    // grandParent.addEventListener("click", function (e) {
+    //   console.log("Grand Parent Clicked");
+    //   e.stopPropagation()
+    // } , true);
+
+    parent.addEventListener("click", function () {
+      console.log("Parent Clicked");
+    }); //true
+
+    child.addEventListener("click", function (e) {
+      console.log("child Clicked");
+    });
+    //window → document → html → body → grandParent → parent → child
+
+    // body.addEventListener("click", function () {
+    //   console.log("body clicked");//
+    // });
+  </script>
+  <!-- Step-by-step:
+    Capturing phase (top → down):
+    grandParent listener fires → logs "Grand Parent Clicked"
+    parent listener does NOT fire yet because it's false (listening for bubbling)
+    child listener fires → logs "child Clicked"
+    Target phase: already handled by the child listener
+    Bubbling phase (bottom → top):
+    child bubbling listener? none
+    parent bubbling listener → fires now → logs "Parent Clicked"
+    grandParent bubbling listener? none (its listener was only capturing) -->
+
+  <!-- =================================================================
+  question 1:
+  grandParent.addEventListener("click", ()=> console.log("Grand Parent"), true);
+  parent.addEventListener("click", ()=> console.log("Parent"), true);
+  child.addEventListener("click", ()=> console.log("Child")); 
+  target is child element.
+  Grand Parent Clicked -> Parent Clicked -> child Clicked-->
+
+  <!-- question 2:
+  grandParent.addEventListener("click", ()=> console.log("Grand Parent"), true);
+  parent.addEventListener("click", ()=> console.log("Parent"));
+  child.addEventListener("click", ()=> console.log("Child")); 
+  target is child element.
+  Grand Parent Clicked -> child Clicked -> parent Clicked -->
+
+  <!-- question 3:
+  grandParent.addEventListener("click", ()=> console.log("Grand
+  Parent"), true); parent.addEventListener("click", ()=> console.log("Parent"));
+  child.addEventListener("click", function(e){ console.log("Child");
+  e.stopPropagation(); }); 
+  What actually happens:
+    If you call stopPropagation() during capturing phase
+    It stops capturing immediately.
+    The event never reaches the target
+    Bubbling also never starts.
+    If you call stopPropagation() during target phase
+    Capturing already finished
+    It will stop bubbling
+    If you call stopPropagation() during bubbling phase
+    Only bubbling stops (because capturing already finished)
+    Grand Parent Clicked -> child Clicked  -->
+
+  <!-- question 4 — stopPropagation in Capturing Phase
+  grandParent.addEventListener("click", function(e){ console.log("GrandParent");
+  e.stopPropagation(); }, true); parent.addEventListener("click", ()=>
+  console.log("Parent")); child.addEventListener("click", ()=>
+  console.log("Child")); target is child element.
+  Grand Parent Clicked -->
+
+  <!-- question 5 - Mixed Capturing & Bubbling 
+  // GrandParent: capturing and bubbling grandParent.addEventListener("click",
+  ()=> console.log("Grand Parent Capture"), true);
+  grandParent.addEventListener("click", ()=> console.log("Grand Parent
+  Bubble")); 
+  // Parent: capturing only parent.addEventListener("click", ()=>
+  console.log("Parent Capture"), true); 
+  // Child: default (bubbling)
+  child.addEventListener("click", ()=> console.log("Child")); 
+  target is child
+  Grand Parent Capture => Parent Capture => Child =>Grand Parent Bubble-->
+
+  <!-- question 6  Click the Parent Element
+  // GrandParent: capturing and bubbling
+  grandParent.addEventListener("click", ()=> console.log("Grand Parent
+  Capture"), true); grandParent.addEventListener("click", ()=>
+  console.log("Grand Parent Bubble")); // Parent: capturing only
+  parent.addEventListener("click", ()=> console.log("Parent Capture"), true); //
+  Child: default (bubbling) child.addEventListener("click", ()=>
+  console.log("Child")); 
+  target is parent you click the parent element (not the child).
+  Grand Parent Capture => Parent Capture => Grand Parent Bubble-->
+
+  <!-- question 7 body.addEventListener("click", ()=> console.log("Body Capture"),
+  true); Everything else remains the same: js Copy code
+  grandParent.addEventListener("click", ()=> console.log("Grand Parent
+  Capture"), true); grandParent.addEventListener("click", ()=>
+  console.log("Grand Parent Bubble")); parent.addEventListener("click", ()=>
+  console.log("Parent Capture"), true); child.addEventListener("click", ()=>
+  console.log("Child")) Now you click the child element. ; 
+  Body Capture =>Grand Parent Capture =>Parent Capture =>Child Grand=> Parent Bubble-->
+
+
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>props</title>
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.development.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+    ></script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+  <script>
+    // props is object
+    let rootDiv = document.getElementById("root");
+    //createElement(type, props, children)
+    const headingElement = React.createElement(
+      "h1",
+      { class: "heading", style: { color: "red" } },
+      "Hello From REACT"
+    );
+    ReactDOM.render(headingElement, root); //to display things(data) on DOM
+  </script>
+</html>

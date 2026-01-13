@@ -1,0 +1,41 @@
+Context Api - 
+ To avoid Prop Drilling  we use Context Api
+
+Social Media  -> 
+ Profile - userData -> userName , Posts , followers , following
+ 
+Yes , Feed - Yes , posts , likes , comments , reels , stories , 
+ Chat - userData -> userName , senderId , recieverId
+
+State Manangement
+
+E-Commerce
+ Products - Add a Product+1, Cart 
+
+BookMyShow,Zomato
+
+Analogy of a SuperMarket
+
+Store -> Manager , Customer(Redux will create store kind of thing)
+each & every section created as slice each each has individual state
+Kithen Space  - Slice (get access to)-> State()
+Clothes Space - Slice->State()
+Groceries - Slice->State()
+Electronics - Slice - Electironis- State()
+Footwear - Slice - Footwear state(20) - Customer buys 1 pair of shoe
+Footwear state(19) - Customer1 - Customer buys 1 pair of shoe
+Footwear state(18) - Customer2 - Customer buys 1 pair of shoe
+Footwear state(17) - Customer3 - Customer buys 4 pair of shoe
+Footwear state(13) - Customer4 - Customer buys 2 pair of shoe
+Footwear state(11) - Customer5 - Customer buys 6 pair of shoe
+state(5) - Manager(we will send acknowledgement to manager and manager(admin) will update stock)
+Footwear - state(update the state by 15) and state become state(20)
+This process would be  followed for all slices(categories)
+
+state updation - functions - Reducers
+dispatch and actions(discuss later)
+
+1.create store(global)
+2.inside store we have categories(slices)
+3.each categories have their own individual state
+4.state updation happens through functions(called Reducers in Redux)

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>delegation2</title>
+  </head>
+  <body>
+    <div>
+      <input type="text" id="new-task" placeholder="Add task" />
+      <button id="add-btn">Add</button>
+    </div>
+
+    <ul id="todo-list">
+      <!-- List items will appear here -->
+    </ul>
+  </body>
+
+  <script>
+    let todoList = document.querySelector("#todo-list");
+    const addBtn = document.getElementById("add-btn");
+    const newTaskInput = document.getElementById("new-task");
+
+    addBtn.addEventListener("click", function () {
+      let taskText = newTaskInput.value;
+      const li = document.createElement("li");
+      li.innerHTML = `<input type="checkbox" class="done-checkbox" />
+      <span class="task-text">${taskText}</span>
+      <button class="delete-btn">Delete</button>
+      `;
+      todoList.appendChild(li);
+      newTaskInput.value = "";
+    });
+
+    todoList.addEventListener("click", function (e) {
+      // line through task
+      if (e.target.classList.contains("done-checkbox")) {
+        const listItem = e.target.closest("li");
+        const taskText = listItem.querySelector(".task-text"); // get the text span
+        taskText.style.textDecoration = e.target.checked
+          ? "line-through"
+          : "none"; // toggle strike-through
+      }
+      // apply on your own
+      if (e.target.classList.contains("delete-btn")) {
+        const listItem = e.target.closest("li");
+        listItem.remove();
+      }
+    });
+  </script>
+</html>

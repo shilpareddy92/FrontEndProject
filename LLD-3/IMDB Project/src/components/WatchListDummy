@@ -1,0 +1,70 @@
+import React from "react";
+
+function WatchList() {
+  return (
+    <div>
+      {/* Search Bar */}
+      <div className="flex justify-center my-10">
+        <input
+          className="h-[3rem] w-[18rem] bg-gray-200 px-4 outline-none border border-slate-600"
+          placeholder="Search Movies"
+          type="text"
+        />
+      </div>
+      {/* This is the watchlist table */}
+      <div className="m-8">
+        <table className="w-full  border-collapse">
+          <thead className="border border-gray-900 bg-gray-100">
+            <th className="px-4 py-2">Poster</th>
+            <th className="px-4 py-2">Name</th>
+            <th className="px-4 py-2">Ratings</th>
+            <th className="px-4 py-2">Popularity</th>
+            <th className="px-4 py-2">Genre</th>
+            <th className="px-4 py-2">Delete Movies</th>
+          </thead>
+          <tbody>
+            <tr className="text-center border-b-2 border-gray-300">
+              <td className="flex justify-center px-4 py-4">
+                <img
+                  className="h-24 w-40 rounded-md object-fit shadow"
+                  src={`https://image.tmdb.org/t/p/original/g96wHxU7EnoIFwemb2RgohIXrgW.jpg`}
+                  alt="poster"
+                />
+              </td>
+              <td>avatar</td>
+              <td>5</td>
+              <td>141</td>
+              <td>Drama</td>
+              <td>
+                <button className="bg-red-500 text-white px-2 py-1 rounded">
+                  Delete
+                </button>{" "}
+              </td>
+            </tr>
+
+            <tr className="text-center border-b-2 border-gray-300">
+              <td className="flex justify-center  px-4 py-4">
+                <img
+                  className="h-24 w-40 rounded-md object-fit shadow"
+                  src={`https://image.tmdb.org/t/p/original/oD3Eey4e4Z259XLm3eD3WGcoJAh.jpg`}
+                  alt="poster"
+                />
+              </td>
+              <td>avatar</td>
+              <td>5</td>
+              <td>141</td>
+              <td>Drama</td>
+              <td>
+                <button className="bg-red-500 text-white px-2 py-1 rounded">
+                  Delete
+                </button>{" "}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+export default WatchList;

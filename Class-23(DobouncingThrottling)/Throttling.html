@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Throttling</title>
+  </head>
+  <body>
+    <button id="clickMe">Click Me</button>
+  </body>
+  <script>
+    let button = document.getElementById("clickMe");
+    //button.addEventListener("click", getData);
+
+    function getData() {
+      console.log("data fetched");
+    }
+
+    function throttle(fn, delay) {
+      let canRun = true; //for the first call ->// first call allowed
+
+      return function () {
+        if (canRun === true) {
+          fn(); // run the function
+          canRun = false; //locking the function call->// stop it from running again immediately
+          setTimeout(function () {
+            canRun = true; //unlock the function call after delay ->allow it again after delay
+          }, delay);
+        }
+      };
+    }
+
+    const throttleClick = throttle(getData, 5000);
+    button.addEventListener("click", throttleClick);
+    //  How it works
+    // First click → canRun is true → function runs.
+    // canRun becomes false → more clicks are ignored.
+    // After delay milliseconds → canRun becomes true → next click can run again.
+  </script>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Counter Closure</title>
+</head>
+
+<body>
+    <!-- No need to change HTML -->
+    <script>
+        // STEP 1: Create a memoize function
+    // This function accepts another function (fn) and returns 
+    //a new version of it with caching.
+    function cachingFunction(fn) {
+// STEP 2: Create a cache object inside the memoize function
+// This cache is private (closure), accessible only to the returned function
+        const cache = {};
+ // STEP 3: Return a new function that has access to the cache
+        return function (...args) { 
+         // STEP 4: Convert the function's arguments into a unique key
+            // This allows caching based on different inputs
+            const key = JSON.stringify(args);
+            // STEP 5: Check if the result for these arguments already exists in cache
+            if (cache[key]) {
+                console.log("Returning cached result for:", args);
+                return cache[key]; // return cached value
+            }
+
+             // STEP 6: If not cached, call the original function
+            console.log("Calculating result for:", args);
+            const result = fn(...args);
+             // STEP 7: Store the result inside the cache so it can be returned faster next time
+            cache[key] = result;
+
+            // STEP 8: Return the calculated result
+            return result;
+        }      
+    }
+    
+    </script>
+</body>
+
+</html>

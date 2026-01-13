@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dynamic back ground</title>
+    <style>
+      body {
+        margin: 0;
+      }
+      div {
+        height: 100vh;
+        width: 100vw;
+        background: red;
+      }
+    </style>
+  </head>
+  <body>
+    <div></div>
+    <script>
+      // let divElem = document.querySelector("div");
+      // console.log(divElem);
+
+      // let width = function () {
+      //   let windowWidth = window.innerWidth;
+      //   if (windowWidth > 1024) divElem.style.backgroundColor = "pink";
+      //   else if (windowWidth > 600 && windowWidth <= 1024)
+      //     divElem.style.backgroundColor = "blue";
+      //   else if (windowWidth <= 600) divElem.style.backgroundColor = "green";
+      // };
+      //  window.addEventListener("resize", width);
+      // width(); // run once on load
+      let divElem = document.querySelector("div");
+
+      // 1. FUNCTION DECLARATION (hoisted)
+      function updateBackground() {
+        if (window.innerWidth > 1024) divElem.style.backgroundColor = "red";
+        else if (window.innerWidth > 600 && window.innerWidth <= 1024)
+          divElem.style.backgroundColor = "blue";
+        else divElem.style.backgroundColor = "green";
+      }
+
+      // 2. ADD EVENT LISTENER
+      window.addEventListener("resize", updateBackground);
+
+      // 3. CALL ON PAGE LOAD
+      updateBackground();
+    </script>
+  </body>
+</html>

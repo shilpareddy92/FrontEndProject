@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ticket Management App</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <!-- TOOL BOX ELEMENTS -->
+    <div class="toolbox-cont">
+        <div class="toolbox-priority-cont">
+            <div class="lightpink color"></div>
+            <div class="lightgreen color"></div>
+            <div class="lightblue color"></div>
+            <div class="black color"></div>
+        </div>
+
+        <div class="action-btn-cont">
+            <div class="remove-btn">
+                <img src="cross-logo.png" alt="color-logo" height="50%">
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER - Tickets holder -->
+    <div class="main-cont">
+        <!-- <div class="ticket-color ${ticketColor}"></div>
+       <div class="ticket-id">${id}</div>
+       <div class="task-area">${ticketTask}</div> -->
+    </div>
+    </div>
+
+    <script src="script.js">
+    </script>
+    <script>
+        let deleteBtn =document.querySelector(".remove-btn");
+        let ticketContArr = document.querySelectorAll('.ticket-cont');
+        let removeFlag =false;
+        deleteBtn.addEventListener("click",function(){
+        removeFlag = !removeFlag;
+
+        // Toggle delete mode
+        if(removeFlag == true){
+         alert("delete button has been activated")
+         deleteBtn.style.backgroundColor = "red";
+        }
+        else{
+         deleteBtn.style.backgroundColor = "inherit";
+        }
+        });
+
+       // TRAVERSING THROUGH THE ARRAY OF TICKET CONTAINERS
+for (let i = 0; i < ticketContArr.length; i++) {
+  // ADDING CLICK EVENTLISTENER TO THE TICKET
+  ticketContArr[i].addEventListener('click', (e) => {
+    if (!removeFlag) return; // Exit if removeFlag is not active
+
+    // GET THE TICKET INDEX FROM THE MAIN DATA ARRAY
+    let idx = getTicketIdx(ticketContArr[i].querySelector('.ticket-id').innerText);
+
+    // REMOVE THE TICKET FROM MAIN ARRAY AND UI
+    let deletedElement = ticketsArr.splice(idx, 1);
+
+    console.log(deletedElement); // Log the removed ticket object
+
+    ticketContArr[i].remove(); // Remove ticket from the UI
+  });
+}
+
+// FUNCTION TO GET THE TICKET INDEX FROM THE MAIN DATA ARRAY
+function getTicketIdx(id) {
+  let ticketIdx = ticketsArr.findIndex(function (ticketObj) {
+    return ticketObj.ticketID === id;
+  });
+
+  return ticketIdx;
+}
+
+    </script>
+
+
+
+</body>
+
+</html>

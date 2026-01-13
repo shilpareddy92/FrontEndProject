@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpecificityList</title>
+
+    <style>
+      .mango {
+        color: orange;
+      }
+      #potato {
+        color: green;
+      }
+
+      .potato1.test {
+        color: blue;
+      }
+
+      ul ul li {
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <ul>
+      <ul>
+        <li>Tomato</li>
+        <li id="potato" class="potato1 test demo random" style="color: PISTA">
+          potato
+        </li>
+        <li>Apple</li>
+        <li class="mango">Mango</li>
+        <li>Kiwi</li>
+      </ul>
+    </ul>
+  </body>
+</html>

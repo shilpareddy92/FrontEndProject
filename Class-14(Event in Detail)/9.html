@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF - 8" />
+    <meta http-equiv="X - UA - Compatible" content="IE = edge" />
+    <meta name="viewport" content="width = device-width, initial-scale = 1.0" />
+    <title>newbutton</title>
+  </head>
+  <body>
+    <div id="doubleHolder">
+      <button class="double">double</button>
+    </div>
+
+    <script>
+      //Q Create a button that is destroyed by clicking on it but two new buttons are created in it's place.
+
+      document
+        .querySelector("#doubleHolder")
+        .addEventListener("click", function (event) {
+          if (event.target.classList.contains("double")) {
+            let button1 = document.createElement("button");
+            button1.setAttribute("class", "first-button");
+            button1.innerText = "first button";
+
+            let button2 = document.createElement("button");
+            button2.setAttribute("class", "second-button");
+            button2.innerText = "second button";
+
+            event.currentTarget.appendChild(button1);
+            event.currentTarget.appendChild(button2);
+            event.currentTarget.removeChild(event.target);
+          }
+        });
+    </script>
+  </body>
+</html>

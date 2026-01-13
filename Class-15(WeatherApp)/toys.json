@@ -1,0 +1,20 @@
+{
+  "toy1": {
+    "name": "Teddy bar",
+    "color": "brown",
+    "isAvaialble": false,
+    "quantity": 0
+  },
+  "toy2": {
+    "name": "Race car",
+    "color": "red",
+    "isAvaialble": true,
+    "quantity": 1
+  },
+  "toy3": {
+    "name": "Doll",
+    "color": "Pink",
+    "isAvaialble": true,
+    "quantity": 2
+  }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Debouncing</title>
+  </head>
+  <body>
+    <input id="input_field" type="text" />
+  </body>
+  <script>
+    let inputField = document.getElementById("input_field");
+
+    function processInput() {
+      console.log("Processing Input");
+    }
+    // inputField.addEventListener("keydown", processInput); // Unoptimized code for every letter
+
+    // Optimized code with Debouncing Debouncing means:
+//  “Wait until the user stops typing, then run the function once.”
+    //func => the function we want to delay (processInput)
+    //wait  => how long to wait (3 seconds)
+    //This returned function is what actually gets attached to the event
+    function debounce(func, wait) {
+      let timeout; // undefined &  timeout stores the ID of the setTimeout so it can be cleared if a new key is pressed.
+      //executedFunction() is returned by debounce() and is the function actually attached to the event.
+      return function executedFunction() {
+        //check if the timer has crosses the X duration then we call this
+        /*After wait milliseconds (3 seconds)->Timer finishes ->processInput() is finally called ->Only once */
+        /* */
+        const later = function () {
+          clearTimeout(timeout);
+          func(); // runs after user stops typing
+        };
+        clearTimeout(timeout); // cancels the  previous timer ->User typed again → don’t run the function yet
+        timeout = setTimeout(later, wait); // start new timer =>If the user stops typing for wait time, the function runs
+      };
+    }
+    /*setTimeout returns a ID, and with the help of clearTimeout, 
+we pass the ID to it and that function call will be cleared 
+from the webapi/macro task queue. and we make a new request by typing again?*/
+    const debouncedProcessInput = debounce(processInput, 3000);
+    inputField.addEventListener("keydown", debouncedProcessInput);
+  </script>
+</html>
+
+<!-- The first step is: the returned executedFunction() gets called by the event.
+step1:Event happens User presses a key executedFunction() runs
+Step2: later function is CREATED This just defines what should happen later Nothing runs yet
+Step3: Clear old timer If a timer already exists → cancel it
+Step4:Start a new timer Starts counting wait milliseconds,Schedules later() to run in the future
+Step5: User types again? (loop) =>Go back to Step 1 => Old timer is cleared ->New timer is started
+Step6: User stops typing No new events happen Timer completes 
+Step7: later() executes-->

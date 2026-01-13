@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>localstorage</title>
+  </head>
+  <body>
+    <h1>hello</h1>
+    <script>
+      // 1. add an item
+      // 2. in which format -> string:value(string);
+      // 3.  key and value should be strings
+      localStorage.setItem("sometask", "hello");
+      let obj = {
+        name: "Jasbir",
+        lastname: "Singh",
+      };
+      localStorage.setItem(obj.name,obj.lastname)
+      localStorage.setItem("random",JSON.stringify(obj))
+      
+    </script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF - 8" />
+    <meta
+      name="viewport"
+      content="width = device - width, initial - scale = 1.0"
+    />
+    <title>DOM manipulation</title>
+  </head>
+  <body id="body-1">
+    <button id="btn-1">Say Hello</button>
+
+    <script>
+      // on clicking the button append hello to the page
+      // querySelector
+      // getElementByID
+      //select the element u want to work with
+      let helloBtn = document.getElementById("btn-1"); //document is DOM object
+      // Event Listners
+      helloBtn.addEventListener("click", function () {
+        //console.log("hello")
+        let helloDiv = document.createElement("div");
+        //console.log(helloDiv)
+        helloDiv.innerText = "Hello";
+        //console.log(helloDiv)
+        //we need a body to attach the element
+        let bodyElement = document.getElementById("body-1");
+        //console.log(bodyElement);
+        bodyElement.appendChild(helloDiv)
+      });
+    </script>
+  </body>
+</html>
